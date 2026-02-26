@@ -1,4 +1,4 @@
-# -------- Stage 1: Build --------
+# Build stage
 FROM golang:1.22-alpine AS builder
 
 WORKDIR /app
@@ -8,17 +8,15 @@ RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o price-monitor
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o app
 
-# -------- Stage 2: Runtime --------
+# Runtime stage
 FROM alpine:latest
 
-WORKDIR /app
+WORKDIR /root/
 
-RUN apk --no-cache add ca-certificates
+COPY --from=builder /app/app .
 
-COPY --from=builder /app/price-monitor .
+EXPOSE 8080
 
-EXPOSE 3000
-
-CMD ["./price-monitor"]
+CMD ["./app"]
