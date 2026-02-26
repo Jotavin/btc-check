@@ -25,6 +25,14 @@ type CoinGeckoBitcoinResponse struct {
 	} `json:"bitcoin"`
 }
 func main() {
+
+	go func() {
+		port := os.Getenv("PORT")
+		if port == "" {
+			port = "8080"
+		}
+		http.ListenAndServe(":"+port, nil)
+	}()
 	err := godotenv.Load()
 	if err != nil {
 		log.Fatal("Erro carregando .env")
