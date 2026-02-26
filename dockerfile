@@ -1,5 +1,5 @@
 # Build stage
-FROM golang:1.22-alpine AS builder
+FROM golang:1.25.0-alpine AS builder
 
 WORKDIR /app
 
@@ -16,6 +16,8 @@ FROM alpine:latest
 WORKDIR /root/
 
 COPY --from=builder /app/app .
+
+COPY .env .
 
 EXPOSE 8080
 
